@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Github-Issue-Tracker-Home-Page</title>
- <!-- css link -->
+    <!-- css link -->
     <link rel="stylesheet" href="style.css" />
     <!-- daisyui and tailwindcss -->
     <link
@@ -37,9 +37,86 @@
     />
   </head>
   <body class="">
-    
+    <header class="container mx-auto">
+      <nav class="">
+        <div class="navbar flex justify-between items-center bg-base-100">
+          <div class="flex gap-2">
+            <img src="./assets/github-logo.png" alt="" class="w-8 h-8" />
+            <p class="text-xl">GitHub Issues Tracker</p>
+          </div>
+          <div class="flex gap-4">
+            <label
+              class="input input-bordered flex items-center gap-2 w-36 md:w-64"
+            >
+              <i class="fa-solid fa-magnifying-glass text-slate-500"></i>
+              <input type="text" class="grow" placeholder="Search Issue" />
+            </label>
+            <button class="btn btn-primary">+ New Issue</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="bg-[#F8FAFC] min-h-screen pt-8">
+      <!-- Button Section -->
+      <section class="mx-auto w-full max-w-5xl px-4 md:px-6">
+        <div class="rounded-lg border border-slate-200 bg-white p-4">
+          <div class="btns flex items-center justify-start gap-4">
+            <button data-filter="all" class="tab-btn btn btn-primary">
+              All
+            </button>
+            <button data-filter="open" class="tab-btn btn btn-soft btn-primary">
+              Open
+            </button>
+            <button
+              data-filter="closed"
+              class="tab-btn btn btn-soft btn-primary"
+            >
+              Closed
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Main Content Intro Section -->
+      <section class="mx-auto mt-5 w-full max-w-5xl px-4 md:px-6">
+        <div
+          class="rounded-lg border border-slate-200 bg-white p-4 flex items-center justify-between"
+        >
+          <div class="left-side flex gap-3 items-center">
+            <img src="./assets/Aperture.png" alt="" class="w-12" />
+            <div>
+              <h2 id="issue-count" class="font-semibold">0 Issues</h2>
+              <p class="text-sm text-slate-500">
+                Track and manage your project issues
+              </p>
+            </div>
+          </div>
+          <div class="right-side flex gap-4">
+            <div class="open flex items-center gap-2">
+              <span
+                class="inline-block w-[12px] h-[12px] rounded-full bg-[#00A96E]"
+              ></span
+              >Open
+            </div>
+            <div class="close flex items-center gap-2">
+              <span
+                class="inline-block w-[12px] h-[12px] rounded-full bg-[#A855F7]"
+              ></span
+              >Closed
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Issue Card Section -->
+      <section class="mx-auto w-full max-w-5xl px-4 py-4 md:px-6">
+        <div
+          id="all-issue-container"
+          class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        ></div>
+      </section>
+    </main>
 
     <!-- script link-->
-    <script src="script.js"></script>
+    <script src="logic.js"></script>
   </body>
 </html>
